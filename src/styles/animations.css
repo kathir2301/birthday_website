@@ -1,0 +1,21 @@
+/* ==========================================================================
+   SHARED KEYFRAMES & MOTION UTILITIES
+   ========================================================================== */
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-number {
+    text-shadow:
+      0 0 18px rgba(255, 214, 235, 0.75),
+      0 0 42px rgba(255, 77, 166, 0.65);
+  }
+}

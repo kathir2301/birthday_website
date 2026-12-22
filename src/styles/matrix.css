@@ -1,0 +1,93 @@
+/* ==========================================================================
+   PAGE 01 — MATRIX DIGITAL RAIN & COUNTDOWN
+   ========================================================================== */
+
+.matrix-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: transparent;
+  user-select: none;
+}
+
+.matrix-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Subtle atmospheric vignette to frame the center without darkening the rain */
+.matrix-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 30, 138, 0.05) 0%,
+    rgba(0, 0, 0, 0.12) 48%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  transition: opacity 0.9s var(--ease-cinematic);
+}
+
+.matrix-vignette--bright {
+  opacity: 0.35;
+}
+
+/* Center Countdown Overlay — no background box, no distracting decoration */
+.countdown-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.countdown-number {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(8rem, 26vw, 17.5rem);
+  line-height: 1.15;
+  padding: 0.15em 0.3em;
+  color: rgba(255, 236, 246, 0.96);
+  text-align: center;
+  text-shadow:
+    0 0 12px rgba(255, 214, 235, 0.55),
+    0 0 28px rgba(255, 77, 166, 0.5),
+    0 0 56px rgba(230, 0, 122, 0.32);
+  will-change: transform, opacity;
+}
+
+/* Subtle brightness wash during the particle transformation into Page 02 */
+.matrix-dissolve-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 133, 193, 0.22) 0%,
+    rgba(255, 30, 138, 0.1) 45%,
+    rgba(0, 0, 0, 0) 80%
+  );
+}
+
+@media (max-width: 640px) {
+  .countdown-number {
+    font-size: clamp(6.5rem, 32vw, 11rem);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .countdown-number {
+    font-size: clamp(4.6rem, 38dvh, 9.5rem);
+    padding: 0.1em 0.25em;
+  }
+}

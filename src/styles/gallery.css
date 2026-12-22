@@ -1,0 +1,776 @@
+/* ==========================================================================
+   PAGES 05 & 06 — "THE WAY I DESCRIBE YOU" & PHOTO + SONG MEMORY GALLERY
+   Matched to Dark Rose-Obsidian & Pink/Magenta Theme
+   ========================================================================== */
+
+.describe-intro-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(74, 12, 54, 0.34) 0%, rgba(22, 5, 24, 0.72) 44%, #050207 78%, #000000 100%),
+    #000000;
+  user-select: none;
+}
+
+.describe-intro-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 52% 38% at 50% 45%,
+      rgba(255, 30, 138, 0.1) 0%,
+      rgba(180, 24, 142, 0.05) 48%,
+      rgba(0, 0, 0, 0) 76%);
+  opacity: 0.75;
+}
+
+.describe-intro-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.describe-intro-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.describe-intro-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 8.2vw, 6rem);
+  line-height: 1.24;
+  letter-spacing: 0.015em;
+  padding: 0.12em 0.3em;
+  color: #fff6fb;
+  text-shadow:
+    0 0 14px rgba(255, 214, 235, 0.8),
+    0 0 34px rgba(255, 77, 166, 0.78),
+    0 0 70px rgba(230, 0, 122, 0.5);
+  will-change: transform, opacity;
+}
+
+.describe-intro-line {
+  width: clamp(120px, 28vw, 240px);
+  height: 1px;
+  margin-top: 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+      rgba(255, 160, 210, 0) 0%,
+      rgba(255, 182, 219, 0.85) 50%,
+      rgba(255, 30, 138, 0) 100%);
+  box-shadow: 0 0 12px rgba(255, 77, 166, 0.5);
+  transform-origin: center;
+}
+
+/* ==========================================================================
+   PAGE 06 — MEMORY GALLERY & MUSIC PLAYER FRAME (3:4 PHOTO RATIO)
+   ========================================================================== */
+
+.gallery-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.65rem, 2vh, 1.5rem) 1rem;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(74, 12, 54, 0.34) 0%, rgba(22, 5, 24, 0.74) 46%, #050207 80%, #000000 100%),
+    #000000;
+  user-select: none;
+}
+
+.gallery-ambient-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 58% 45% at 50% 40%,
+      rgba(255, 30, 138, 0.1) 0%,
+      rgba(180, 24, 142, 0.05) 50%,
+      rgba(0, 0, 0, 0) 78%);
+}
+
+.gallery-frame-card {
+  position: relative;
+  z-index: 2;
+  width: min(295px, 82vw, 39dvh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.45rem, 1.2vh, 0.85rem);
+}
+
+.gallery-player-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.4rem, 1vh, 0.7rem);
+}
+
+/* 3:4 Photo Frame matching reference rounded squircle silhouette */
+.photo-frame-3x4 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 182, 219, 0.45);
+  background: rgba(14, 5, 18, 0.78);
+  overflow: hidden;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(255, 77, 166, 0.16),
+    inset 0 0 20px rgba(255, 133, 193, 0.08);
+}
+
+.photo-frame-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-frame-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0a030d;
+}
+
+.photo-frame-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(20px) brightness(0.45) saturate(1.15);
+  transform: scale(1.14);
+  pointer-events: none;
+}
+
+.photo-frame-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.photo-frame-img--contain {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.5rem 0.35rem 1.8rem;
+}
+
+.photo-frame-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 77, 166, 0.08) 0%, rgba(12, 4, 16, 0.92) 70%);
+}
+
+.photo-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 160, 210, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 196, 226, 0.78);
+  background: rgba(255, 30, 138, 0.06);
+}
+
+.photo-empty-chapter {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  color: rgba(255, 234, 245, 0.92);
+  text-shadow: 0 0 12px rgba(255, 77, 166, 0.4);
+}
+
+.photo-empty-ratio {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 196, 226, 0.52);
+}
+
+.photo-slide-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  z-index: 3;
+}
+
+.photo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 224, 242, 0.35);
+  cursor: pointer;
+  transition: width 0.25s var(--ease-cinematic), background-color 0.25s ease;
+}
+
+.photo-dot--active {
+  width: 18px;
+  background: #ff6ab4;
+  box-shadow: 0 0 8px rgba(255, 77, 166, 0.75);
+}
+
+/* Music Player Controls (Reference Layout) */
+.music-player {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.36rem, 1vh, 0.62rem);
+}
+
+.player-meta-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 0.2rem;
+}
+
+.player-song-meta {
+  min-width: 0;
+  text-align: left;
+}
+
+.player-song-title {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 236, 246, 0.94);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-song-desc {
+  margin-top: 0.12rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: rgba(255, 204, 230, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-heart-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px rgba(255, 59, 154, 0.45));
+}
+
+.player-heart-btn--active {
+  filter: drop-shadow(0 0 14px rgba(255, 59, 154, 0.85));
+}
+
+/* Progress Scrubber */
+.player-scrubber-wrap {
+  position: relative;
+  width: 100%;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.player-scrubber-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 214, 235, 0.18);
+  overflow: visible;
+}
+
+.player-scrubber-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 133, 193, 0.75) 0%, #ff4da6 100%);
+  box-shadow: 0 0 10px rgba(255, 77, 166, 0.55);
+}
+
+.player-scrubber-fill::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffd6eb;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px rgba(255, 77, 166, 0.85);
+}
+
+.player-scrubber-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Transport Controls: Prev | Play/Pause | Next */
+.player-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0;
+}
+
+.player-nav-btn {
+  background: transparent;
+  border: none;
+  padding: 0.3rem;
+  color: rgba(255, 224, 242, 0.82);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.player-nav-btn:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.player-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.player-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 160, 210, 0.72);
+  background: rgba(255, 30, 138, 0.18);
+  color: #fff5fa;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 18px rgba(255, 77, 166, 0.4),
+    inset 0 0 10px rgba(255, 182, 219, 0.18);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.player-play-btn:hover {
+  background: rgba(255, 30, 138, 0.3);
+  box-shadow:
+    0 0 26px rgba(255, 77, 166, 0.65),
+    inset 0 0 14px rgba(255, 182, 219, 0.25);
+}
+
+.player-play-icon {
+  margin-left: 2px;
+}
+
+.player-spotify-embed {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 160, 210, 0.28);
+}
+
+/* Pink Heart-Shaped Audio Waveform */
+.heart-waveform {
+  width: 100%;
+  max-width: min(236px, 72vw);
+  margin-top: 0;
+  filter: drop-shadow(0 0 10px rgba(255, 59, 154, 0.38));
+}
+
+.heart-waveform-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.heart-wave-bar {
+  transition: transform 0.25s ease;
+}
+
+.heart-waveform--playing .heart-wave-bar {
+  animation: waveHeartBeat 1.15s ease-in-out infinite alternate;
+}
+
+.heart-waveform--playing .heart-wave-bar--side {
+  animation: waveSidePulse 0.72s ease-in-out infinite alternate;
+}
+
+@keyframes waveHeartBeat {
+  0% {
+    transform: scaleY(0.92);
+  }
+
+  100% {
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes waveSidePulse {
+  0% {
+    transform: scaleY(0.65);
+  }
+
+  100% {
+    transform: scaleY(1.45);
+  }
+}
+
+.gallery-continue-btn {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.56rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 133, 193, 0.56);
+  background: rgba(255, 30, 138, 0.1);
+  color: #fff2f8;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 77, 166, 0.25);
+}
+
+.gallery-continue-btn:hover {
+  background: rgba(255, 30, 138, 0.2);
+  box-shadow: 0 0 22px rgba(255, 77, 166, 0.48);
+}
+
+/* ==========================================================================
+   PAGE 07 — FINAL SURPRISE (DIGITAL CAKE CUTTING & CELEBRATION ENDING)
+   ========================================================================== */
+
+.final-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vh, 2rem) 1.25rem;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(74, 12, 54, 0.36) 0%, rgba(22, 5, 24, 0.74) 46%, #050207 80%, #000000 100%),
+    #000000;
+  user-select: none;
+}
+
+.final-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.final-ambient-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 56% 42% at 50% 44%,
+      rgba(255, 30, 138, 0.12) 0%,
+      rgba(180, 24, 142, 0.05) 50%,
+      rgba(0, 0, 0, 0) 78%);
+}
+
+.final-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.75rem, 2vh, 1.35rem);
+}
+
+.cake-interactive-zone {
+  position: relative;
+  width: min(265px, 68vw, 34dvh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.cake-interactive-zone--cuttable {
+  cursor: ns-resize;
+}
+
+.cake-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 28px rgba(255, 77, 166, 0.24));
+}
+
+.final-prompt-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.final-prompt-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  color: rgba(255, 224, 242, 0.9);
+  text-shadow: 0 0 14px rgba(255, 133, 193, 0.35);
+}
+
+.final-action-btn {
+  padding: 0.72rem 1.75rem;
+  font-size: clamp(0.88rem, 2vw, 0.98rem);
+}
+
+.final-ending-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 560px;
+}
+
+.final-ending-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 7vw, 4.4rem);
+  line-height: 1.18;
+  color: #fff6fb;
+  text-shadow:
+    0 0 14px rgba(255, 214, 235, 0.76),
+    0 0 32px rgba(255, 77, 166, 0.7),
+    0 0 64px rgba(230, 0, 122, 0.45);
+}
+
+.final-ending-emoji {
+  display: inline-block;
+  margin-left: 0.22em;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 0.68em;
+  vertical-align: middle;
+  text-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(255, 77, 166, 0.55));
+}
+
+.final-ending-message {
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 2.1vw, 1.02rem);
+  line-height: 1.6;
+  color: rgba(255, 226, 242, 0.85);
+}
+
+.final-ending-signoff {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+  color: rgba(255, 214, 235, 0.94);
+  text-shadow: 0 0 12px rgba(255, 77, 166, 0.45);
+}
+
+.final-replay-btn {
+  margin-top: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 160, 210, 0.45);
+  background: rgba(255, 30, 138, 0.08);
+  color: rgba(255, 232, 244, 0.88);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.final-replay-btn:hover {
+  background: rgba(255, 30, 138, 0.18);
+  box-shadow: 0 0 16px rgba(255, 77, 166, 0.4);
+}
+
+@media (max-width: 640px) {
+  .describe-intro-title {
+    font-size: clamp(2.4rem, 10.5vw, 3.8rem);
+  }
+
+  .gallery-frame-card {
+    width: min(275px, 84vw, 37dvh);
+    gap: 0.45rem;
+  }
+
+  .photo-frame-3x4 {
+    border-radius: 22px;
+  }
+}
+
+/* Mobile Phone Landscape View (side-by-side layout for Pages 06 & 07) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .describe-intro-stage,
+  .gallery-stage,
+  .final-stage {
+    padding: 0.65rem max(1.1rem, env(safe-area-inset-left)) 0.65rem max(1.1rem, env(safe-area-inset-right));
+  }
+
+  .describe-intro-title {
+    font-size: clamp(2.1rem, 15dvh, 3.6rem);
+  }
+
+  .gallery-frame-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: min(700px, 92vw);
+    gap: clamp(1rem, 3.5vw, 2.2rem);
+  }
+
+  .photo-frame-3x4 {
+    width: min(230px, 60dvh);
+    flex-shrink: 0;
+    border-radius: 20px;
+  }
+
+  .gallery-player-col {
+    flex: 1;
+    min-width: 0;
+    max-width: 310px;
+    gap: 0.45rem;
+  }
+
+  .music-player {
+    gap: 0.38rem;
+  }
+
+  .player-play-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .heart-waveform {
+    max-width: min(210px, 44vw);
+  }
+
+  .gallery-continue-btn {
+    margin-top: 0.1rem;
+    padding: 0.44rem 1.1rem;
+    font-size: 0.78rem;
+  }
+
+  .final-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    max-width: min(740px, 94vw);
+    gap: clamp(1.2rem, 4vw, 2.5rem);
+  }
+
+  .cake-interactive-zone {
+    width: min(220px, 64dvh);
+    flex-shrink: 0;
+  }
+
+  .final-prompt-block,
+  .final-ending-block {
+    flex: 1;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .final-prompt-text {
+    font-size: clamp(1.05rem, 5dvh, 1.35rem);
+  }
+
+  .final-ending-title {
+    font-size: clamp(1.9rem, 12.5dvh, 3rem);
+  }
+
+  .final-ending-message {
+    font-size: clamp(0.8rem, 3.8dvh, 0.94rem);
+    line-height: 1.45;
+  }
+
+  .final-ending-signoff {
+    font-size: clamp(1rem, 4.8dvh, 1.25rem);
+  }
+
+  .final-replay-btn {
+    margin-top: 0.25rem;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.74rem;
+  }
+}

@@ -1,0 +1,757 @@
+/* ==========================================================================
+   PAGE 02 — CINEMATIC HAPPY BIRTHDAY REVEAL (CALLIGRAPHY + MATRIX THEME)
+   ========================================================================== */
+
+.birthday-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: transparent;
+  user-select: none;
+}
+
+.birthday-content-layer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 56vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Sequential Words — Flourished Calligraphy matching reference + pink Matrix glow */
+.birthday-word-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2.5rem;
+  overflow: visible;
+}
+
+.birthday-word {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0.015em;
+  color: rgba(255, 236, 246, 0.96);
+  line-height: 1.22;
+  padding: 0 0.25em;
+  text-shadow:
+    0 0 10px rgba(255, 214, 235, 0.55),
+    0 0 24px rgba(255, 77, 166, 0.5),
+    0 0 50px rgba(230, 0, 122, 0.32);
+  will-change: transform, opacity;
+}
+
+.birthday-word--happy {
+  font-size: clamp(4.4rem, 15vw, 9.6rem);
+}
+
+.birthday-word--birthday {
+  font-size: clamp(4.2rem, 14.5vw, 9.4rem);
+  color: rgba(255, 240, 248, 0.98);
+  text-shadow:
+    0 0 12px rgba(255, 224, 241, 0.62),
+    0 0 30px rgba(255, 77, 166, 0.58),
+    0 0 60px rgba(230, 0, 122, 0.38);
+}
+
+.birthday-word--to {
+  font-size: clamp(3.8rem, 12vw, 7.6rem);
+  color: rgba(255, 232, 244, 0.94);
+}
+
+.birthday-word--you {
+  font-size: clamp(5rem, 17vw, 11rem);
+  color: rgba(255, 242, 249, 0.98);
+}
+
+.birthday-word--paithiyakariiii {
+  font-size: clamp(2.8rem, 10.5vw, 7.2rem);
+  color: rgba(255, 240, 248, 0.98);
+  white-space: nowrap;
+}
+
+.birthday-dramatic-flare {
+  position: absolute;
+  width: clamp(220px, 48vw, 520px);
+  height: clamp(100px, 20vw, 200px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+      rgba(255, 77, 166, 0.22) 0%,
+      rgba(230, 0, 122, 0.08) 48%,
+      rgba(0, 0, 0, 0) 76%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Final Greeting View */
+.birthday-final-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 780px;
+  padding: 1rem;
+}
+
+.birthday-final-headline {
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 7.8vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.18;
+  color: rgba(255, 234, 245, 0.94);
+  text-shadow:
+    0 0 10px rgba(255, 166, 213, 0.42),
+    0 0 24px rgba(255, 77, 166, 0.28);
+}
+
+.birthday-final-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.8rem, 9.5vw, 5.8rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+  color: #fff2f8;
+  text-shadow:
+    0 0 10px rgba(255, 182, 219, 0.36),
+    0 0 24px rgba(255, 77, 166, 0.22);
+  margin: 0.05rem 0 0.2rem;
+}
+
+.birthday-final-quote {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 2.5vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: rgba(255, 224, 242, 0.86);
+  text-shadow: 0 0 10px rgba(255, 133, 193, 0.26);
+  margin-bottom: 1.55rem;
+}
+
+/* Surprise CTA Button */
+.surprise-cta-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.92rem 2.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 133, 193, 0.68);
+  background: transparent;
+  color: #fff5fa;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow:
+    0 0 14px rgba(255, 77, 166, 0.26),
+    inset 0 0 10px rgba(255, 133, 193, 0.08);
+  transition:
+    border-color 0.3s var(--ease-cinematic),
+    box-shadow 0.3s var(--ease-cinematic),
+    background-color 0.3s var(--ease-cinematic);
+}
+
+.surprise-cta-button:hover:not(:disabled) {
+  border-color: rgba(255, 204, 230, 0.95);
+  background: rgba(255, 30, 138, 0.12);
+  box-shadow:
+    0 0 22px rgba(255, 77, 166, 0.52),
+    0 0 46px rgba(230, 0, 122, 0.26),
+    inset 0 0 14px rgba(255, 166, 213, 0.18);
+}
+
+.surprise-cta-button:focus-visible {
+  outline: 2px solid #ffd6eb;
+  outline-offset: 4px;
+}
+
+.surprise-cta-button:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   PAGE 03 — ANIMATED ASCII PORTRAIT REVEAL
+   ========================================================================== */
+
+.ascii-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #050506;
+  user-select: none;
+}
+
+.ascii-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ascii-action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: clamp(0.65rem, 2vh, 1.15rem);
+  margin-inline: auto;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+  width: fit-content;
+  max-width: calc(100vw - 1.5rem);
+  text-align: center;
+}
+
+.ascii-hint {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 242, 0.46);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.ascii-continue-btn {
+  padding: 0.46rem 1.18rem;
+  font-size: clamp(0.74rem, 1.6vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-color: rgba(255, 133, 193, 0.5);
+  background: rgba(5, 5, 6, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 10px rgba(255, 77, 166, 0.2),
+    inset 0 0 8px rgba(255, 133, 193, 0.06);
+}
+
+/* ==========================================================================
+   PAGE 04 — SPECIAL MESSAGE ("WILL YOU LOVE ME FOREVER?")
+   ========================================================================== */
+
+.message-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(74, 12, 54, 0.34) 0%, rgba(22, 5, 24, 0.72) 44%, #050207 78%, #000000 100%),
+    #000000;
+  user-select: none;
+}
+
+.message-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.message-ambient-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 52% 38% at 50% 45%,
+      rgba(255, 30, 138, 0.1) 0%,
+      rgba(180, 24, 142, 0.05) 48%,
+      rgba(0, 0, 0, 0) 76%);
+  transition: opacity 0.6s var(--ease-cinematic), transform 0.8s var(--ease-cinematic);
+  opacity: 0.75;
+}
+
+.message-ambient-aura--warm {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.message-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+/* Reference-inspired typographic lockup: Heart orbit above, upright serif top line over bold glowing "Forever" */
+.message-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 2.3rem;
+}
+
+.message-heart-orbit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -0.35rem;
+}
+
+.message-halo-ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(92px, 16vw, 132px);
+  height: clamp(92px, 16vw, 132px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 133, 193, 0.24);
+  transform: translate(-50%, -50%) scale(0.75);
+  pointer-events: none;
+  animation: heartHaloPulse 3.4s ease-out infinite;
+}
+
+.message-halo-ring--two {
+  animation-delay: 1.7s;
+}
+
+@keyframes heartHaloPulse {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+
+  25% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.85);
+  }
+}
+
+.message-heart-svg {
+  position: relative;
+  z-index: 1;
+  width: clamp(82px, 14.5vw, 118px);
+  height: auto;
+  filter: drop-shadow(0 0 16px rgba(255, 77, 166, 0.62));
+  overflow: visible;
+}
+
+.message-question {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  text-shadow: none;
+}
+
+.message-question-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-left: clamp(1.8rem, 4.8vw, 3.3rem);
+  margin-bottom: -0.35rem;
+}
+
+.message-question-line {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-style: normal;
+  font-size: clamp(1.15rem, 2.6vw, 1.72rem);
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  color: rgba(255, 160, 210, 0.94);
+  text-shadow: none;
+}
+
+.message-top-flourish {
+  width: clamp(22px, 4vw, 44px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 160, 210, 0.72), rgba(255, 160, 210, 0));
+}
+
+.message-forever-line {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.message-question-mark {
+  margin-left: 0.06em;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 3vw, 2.05rem);
+  color: rgba(255, 160, 210, 0.9);
+  text-shadow: none;
+}
+
+.message-forever {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-weight: 800;
+  font-size: clamp(4.6rem, 12vw, 8.1rem);
+  line-height: 1.08;
+  padding: 0.06em 0.24em;
+  vertical-align: baseline;
+  color: #fff6fb;
+  -webkit-text-stroke: 1.3px rgba(255, 244, 250, 0.94);
+  text-shadow:
+    0 0 14px rgba(255, 214, 235, 0.8),
+    0 0 34px rgba(255, 77, 166, 0.78),
+    0 0 70px rgba(230, 0, 122, 0.5);
+  animation: foreverGlow 2.8s ease-in-out infinite;
+}
+
+.message-forever::first-letter {
+  font-size: 1.25em;
+}
+
+@keyframes foreverGlow {
+
+  0%,
+  100% {
+    text-shadow:
+      0 0 12px rgba(255, 214, 235, 0.7),
+      0 0 28px rgba(255, 77, 166, 0.65),
+      0 0 58px rgba(230, 0, 122, 0.4);
+  }
+
+  50% {
+    text-shadow:
+      0 0 16px rgba(255, 232, 244, 0.9),
+      0 0 38px rgba(255, 77, 166, 0.85),
+      0 0 82px rgba(230, 0, 122, 0.56);
+  }
+}
+
+.message-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 72px;
+}
+
+.message-btn {
+  min-width: 118px;
+  padding: 0.82rem 2rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    border-color 0.3s var(--ease-cinematic),
+    box-shadow 0.3s var(--ease-cinematic),
+    background-color 0.3s var(--ease-cinematic),
+    color 0.3s var(--ease-cinematic);
+}
+
+.message-btn:focus-visible {
+  outline: 2px solid #ffd6eb;
+  outline-offset: 4px;
+}
+
+.message-btn:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.message-btn--yes {
+  position: relative;
+  overflow: hidden;
+  max-width: calc(100vw - 3rem);
+  border: 1px solid rgba(255, 133, 193, 0.82);
+  background: linear-gradient(135deg, rgba(255, 30, 138, 0.2) 0%, rgba(190, 24, 140, 0.12) 100%);
+  color: #fff5fa;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 20px rgba(255, 77, 166, 0.38),
+    inset 0 0 14px rgba(255, 166, 213, 0.16);
+}
+
+.message-btn--yes::after {
+  content: '';
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 232, 244, 0.38) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-24deg);
+  transition: left 0.65s var(--ease-cinematic);
+  pointer-events: none;
+}
+
+.message-btn--yes:hover:not(:disabled)::after {
+  left: 135%;
+}
+
+.message-btn-label {
+  position: relative;
+  z-index: 1;
+}
+
+.message-btn--yes:hover:not(:disabled) {
+  border-color: rgba(255, 224, 242, 0.98);
+  background: linear-gradient(135deg, rgba(255, 30, 138, 0.32) 0%, rgba(208, 28, 152, 0.2) 100%);
+  box-shadow:
+    0 0 32px rgba(255, 77, 166, 0.72),
+    0 0 68px rgba(230, 0, 122, 0.4),
+    inset 0 0 18px rgba(255, 182, 219, 0.26);
+}
+
+.message-btn--no {
+  border: 1px solid rgba(255, 214, 235, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 224, 242, 0.76);
+}
+
+.message-btn--no-floating {
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin: 0;
+  z-index: 12;
+}
+
+.message-btn--no:hover:not(:disabled) {
+  border-color: rgba(255, 166, 213, 0.45);
+  color: rgba(255, 232, 244, 0.92);
+}
+
+.message-whisper {
+  min-height: 1.5rem;
+  margin-top: 1.45rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 196, 226, 0.82);
+}
+
+.message-yes-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-yes-reply {
+  margin-top: 0.6rem;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 3.9rem);
+  color: #fff2f8;
+  text-shadow:
+    0 0 16px rgba(255, 182, 219, 0.7),
+    0 0 38px rgba(255, 77, 166, 0.5);
+}
+
+/* Reserved placeholder for Page 05 transition target */
+.gallery-placeholder-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050207;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-forever {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .message-actions {
+    gap: 0.9rem;
+  }
+
+  .message-btn {
+    min-width: 104px;
+    padding: 0.78rem 1.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .birthday-word-wrap {
+    padding: 1rem 1.25rem;
+  }
+
+  .surprise-cta-button {
+    padding: 0.86rem 1.85rem;
+  }
+}
+
+/* Mobile Phone Landscape View (short height) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .birthday-stage {
+    padding: 0.75rem max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .birthday-content-layer {
+    min-height: auto;
+  }
+
+  .birthday-word--happy,
+  .birthday-word--birthday {
+    font-size: clamp(2.8rem, 24dvh, 5.2rem);
+  }
+
+  .birthday-word--to {
+    font-size: clamp(2.4rem, 20dvh, 4.4rem);
+  }
+
+  .birthday-word--you {
+    font-size: clamp(3.1rem, 26dvh, 5.8rem);
+  }
+
+  .birthday-word--paithiyakariiii {
+    font-size: clamp(2.2rem, 19dvh, 4.2rem);
+  }
+
+  .birthday-final-card {
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+
+  .birthday-final-headline {
+    font-size: clamp(1.85rem, 12dvh, 3rem);
+  }
+
+  .birthday-final-name {
+    font-size: clamp(2rem, 14dvh, 3.4rem);
+    margin: 0;
+  }
+
+  .birthday-final-quote {
+    font-size: clamp(0.88rem, 4.2dvh, 1.05rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .surprise-cta-button {
+    padding: 0.62rem 1.55rem;
+    font-size: 0.88rem;
+  }
+
+  .ascii-action-bar {
+    bottom: 0.45rem;
+    gap: 0.2rem;
+  }
+
+  .ascii-hint {
+    font-size: 0.58rem;
+  }
+
+  .ascii-continue-btn {
+    padding: 0.36rem 0.95rem;
+    font-size: 0.72rem;
+  }
+
+  .message-stage {
+    padding: 0.75rem max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .message-card {
+    padding: 0.5rem;
+  }
+
+  .message-lockup {
+    margin-bottom: 0.75rem;
+  }
+
+  .message-heart-svg {
+    width: clamp(50px, 14dvh, 68px);
+  }
+
+  .message-halo-ring {
+    width: clamp(58px, 16dvh, 78px);
+    height: clamp(58px, 16dvh, 78px);
+  }
+
+  .message-question-top {
+    padding-left: clamp(1.2rem, 4vw, 2.2rem);
+    margin-bottom: -0.2rem;
+  }
+
+  .message-question-line {
+    font-size: clamp(0.95rem, 4.5dvh, 1.25rem);
+  }
+
+  .message-forever {
+    font-size: clamp(2.6rem, 17dvh, 4.3rem);
+    -webkit-text-stroke: 0.95px rgba(255, 244, 250, 0.94);
+  }
+
+  .message-question-mark {
+    font-size: clamp(1.1rem, 5dvh, 1.4rem);
+  }
+
+  .message-actions {
+    min-height: 46px;
+    gap: 0.85rem;
+  }
+
+  .message-btn {
+    min-width: 96px;
+    padding: 0.52rem 1.35rem;
+    font-size: 0.88rem;
+  }
+
+  .message-whisper {
+    margin-top: 0.45rem;
+    min-height: 1.15rem;
+    font-size: 0.82rem;
+  }
+
+  .message-yes-reply {
+    margin-top: 0.2rem;
+    font-size: clamp(1.85rem, 12dvh, 2.8rem);
+  }
+}

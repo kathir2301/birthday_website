@@ -1,0 +1,111 @@
+/* ==========================================================================
+   GLOBAL DESIGN TOKENS & BASE RESET
+   Cinematic Black -> Romantic Pink & Lavender Progression
+   ========================================================================== */
+
+:root {
+  /* Core Backgrounds */
+  --bg-void: #000000;
+  --bg-obsidian: #070308;
+  --bg-velvet: #110612;
+  --bg-twilight: #1a0a1e;
+
+  /* Pink / Magenta / Lavender Palette */
+  --pink-hot: #ff1e8a;
+  --pink-magenta: #e6007a;
+  --pink-neon: #ff4da6;
+  --pink-soft: #ff85c1;
+  --pink-pale: #ffd6eb;
+  --pink-white: #fff2f8;
+  --lavender-mist: #c9a7eb;
+  --lavender-glow: rgba(201, 167, 235, 0.35);
+
+  /* Text Tokens */
+  --text-primary: #ffffff;
+  --text-soft: rgba(255, 240, 248, 0.86);
+  --text-muted: rgba(255, 214, 235, 0.58);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Shadows */
+  --glow-pink-sm: 0 0 14px rgba(255, 77, 166, 0.55);
+  --glow-pink-md: 0 0 28px rgba(255, 30, 138, 0.65);
+  --glow-pink-lg: 0 0 64px rgba(255, 77, 166, 0.45);
+
+  /* Transitions */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  position: relative;
+  background-color: var(--bg-void);
+}
+
+.experience-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-void);
+}
+
+.persistent-rain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stage-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* Visually hidden helper for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
